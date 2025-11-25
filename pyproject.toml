@@ -1,0 +1,159 @@
+# ===================================================================
+# pyproject.toml for the pkgrig package.
+# ===================================================================
+[build-system]
+requires = ["setuptools>=80.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pkgrig"
+version = "0.0.0a0"
+description = "Generates production-ready Python applications with a built-in scaffolding for optimized binaries, secure containers, and cloud-native CI/CD pipelines."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+authors = [
+  { name = "mesotron.dev", email = "mail@mesotron.dev" },
+]
+maintainers = [
+  { name = "mesotron.dev", email = "mail@mesotron.dev" },
+]
+keywords = [
+    "package", "template", "scaffold", "cookiecutter", "jinja2", "nuitka",
+    "compiler", "container", "podman", "docker", "gcp", "google-cloud-build",
+    "cloudbuild", "ci/cd", "devops" 
+]
+
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: System :: Software Distribution",
+]
+
+dependencies = [
+    "click>=8.0",
+    "Jinja2>=3.1",
+    "tomli>=2.0",
+    "tomli-w>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "devrig>=0.0.0a0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mesotron-dev/pkgrig"
+Repository = "https://github.com/mesotron-dev/pkgrig"
+
+# --- Scripts ---
+[project.scripts]
+
+
+# =====================================================================
+# Tool Configurations
+# ===================================================================
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pkgrig*"]
+
+# ===================================================================
+# Ruff Configuration
+# ===================================================================
+[tool.ruff]
+target-version = "py313"
+line-length = 80
+exclude = [".venv", "dev_env", ".git", "__pycache__", "build", "dist"]
+cache-dir = "./dist/.ruff_cache"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "PL", "D"]
+ignore = [
+    "PLR0904", "PLR2004", "D100", "D101", "D102", "D103", "D104",
+    "D105", "D106", "D107", "D203", "D213", "PLR1722",
+]
+dummy-variable-rgx = "^(_|main)$"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D100", "D101", "D102", "D103", "D104", "D107", "PLR0904"]
+
+[tool.ruff.lint.pylint]
+max-args = 10
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = ["classmethod", "classproperty"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+docstring-code-line-length = 80
+
+# ===================================================================
+# MyPy Configuration
+# ===================================================================
+[tool.mypy]
+mypy_path = "src"
+python_version = "3.13"
+pretty = true
+cache_dir = "./dist/.mypy_cache"
+sqlite_cache = true
+cache_fine_grained = true
+exclude = [
+    "tests/", "build/", "dist/", "venv/", "dev_env/", "prod_env/",
+    "src/*.egg-info/", "requirements.py",
+]
+
+strict = true
+show_error_context = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+warn_unreachable = true
+ignore_missing_imports = true
+disallow_any_unimported = false
+disallow_any_expr = false
+disallow_any_decorated = false
+disallow_any_explicit = false
+disallow_any_generics = false
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_decorators = true
+
+# ===================================================================
+# PyTest & Coverage Configuration
+# ===================================================================
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+addopts = "-ra -vv --strict-markers --basetemp=dist/tmp"
+cache_dir = "dist/.pytest_cache"
+python_files = "tests.py test_*.py *_tests.py"
+
+[tool.coverage.run]
+source = ["pkgrig"]
+branch = true
+data_file = "./dist/.coverage"
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true
+skip_covered = false
+precision = 2
+exclude_lines = [
+    "raise AssertionError",
+    "raise NotImplementedError",
+    'if __name__ == "__main__:"',
+    "@(abc\\.)?abstractmethod",
+    "^\\s*pass\\s*$",
+]
+
+[tool.coverage.html]
+directory = "dist/docs/coverage_report"

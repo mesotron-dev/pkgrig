@@ -1,0 +1,10 @@
+# ===================================================================
+# Empyt-dirs for Fossil SCM Repository
+# ===================================================================
+# --- Django project structures ---
+*/migrations/
+*/templates/
+*/static/
+
+# --- Custom project dirs ---
+*/assets/
